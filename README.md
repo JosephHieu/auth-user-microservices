@@ -3,7 +3,6 @@
 
 Hệ thống Backend dựa trên kiến trúc Microservices xây dựng bằng **Java 21 & Spring Boot 3**, tích hợp Messaging Queue (RabbitMQ), Database Per Service (PostgreSQL), cùng các Pattern nâng cao như **Transactional Outbox** và **Idempotency với Redis**.
 
----
 
 ## Kiến trúc Hệ thống (Architecture Overview)
 
@@ -73,7 +72,6 @@ Hệ thống Backend dựa trên kiến trúc Microservices xây dựng bằng *
 | **Khả năng chịu lỗi (Resilience)** | Khi User Service ngưng hoạt động, luồng SignUp lỗi ngay lập tức. | Khi User Service ngưng hoạt động, Message nằm chờ an toàn ở Queue và sẽ được xử lý khi service hoạt động lại. |
 | **Thời gian phản hồi (Latency)** | Phải chờ User Service lưu xong DB mới trả response cho client. | Trả response ngay cho client sau khi ghi DB Auth + Outbox (nhanh hơn hẳn). |
 
----
 
 ## Công nghệ & Môi trường
 
@@ -84,7 +82,6 @@ Hệ thống Backend dựa trên kiến trúc Microservices xây dựng bằng *
 * **Redis**: Cache & Xử lý Idempotency.
 * **Docker & Docker Compose**: Bắt buộc chạy môi trường PostgreSQL, RabbitMQ, Redis.
 
----
 
 ## Hướng dẫn Khởi chạy Môi trường (Docker)
 
